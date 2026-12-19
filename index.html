@@ -1,439 +1,349 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMART BET LIBERIA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>SMART BET LIBERIA — Demo</title>
 <style>
+:root{--bg:#07130f;--panel:#10231c;--line:#29483b;--gold:#f4c542;--green:#20c77a;--muted:#a9beb3;--white:#f5faf6}
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
-header{background:#064431;text-align:center;padding:20px}
-header h1{color:#ffd34e;margin:0}
-nav{display:flex;gap:7px;overflow-x:auto;background:#192a35;padding:10px}
-button{cursor:pointer;border:0;border-radius:6px;padding:10px;font-weight:bold}
-nav button,.gold{background:#ffd34e;color:#17232b}
-main{max-width:1050px;margin:auto;padding:12px}
-.panel{background:#1d2e3a;padding:15px;border-radius:10px;margin:12px 0}
-.match{background:#293d49;padding:13px;border-radius:8px;margin:10px 0}
-.matchtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#b8c5cc;font-size:13px}
-.teams{font-size:18px;font-weight:bold;margin:12px 0}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.odds button{background:#3a5260;color:white;border:1px solid #587080}
-.odds small{display:block;margin-bottom:5px}
-input,select{width:100%;padding:12px;border-radius:6px;border:0;margin:6px 0 13px;background:white;color:#111}
-label{font-size:13px;color:#d3dce1}
-.muted{color:#b3c0c8;font-size:13px}
-.warning{background:#493a16;color:#ffe4a1;padding:12px;border-radius:8px;font-size:13px;margin:12px 0}
-.green{color:#68e5a0}
-.hidden{display:none}
-.betitem{background:#293d49;padding:12px;border-radius:7px;margin:8px 0}
-.remove{float:right;background:#a83232;color:white}
-.tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tabs button{background:#405767;color:white}
-.tabs button.active{background:#ffd34e;color:#111}
-.gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
-.game{background:#293d49;padding:14px;text-align:center;border-radius:8px}
-.emoji{font-size:35px}
-footer{text-align:center;padding:20px;color:#aab7bf;font-size:12px}
+body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:#28483a;color:white}
+button:hover{filter:brightness(1.12)}
+.gold{background:var(--gold);color:#182015}
+.danger{background:#713333}
+.muted,small{color:var(--muted)}
+header{background:linear-gradient(120deg,#0b3d2a,#10251d);padding:18px 14px;border-bottom:1px solid var(--line)}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:23px}
+.tag{font-size:12px;color:#c4d7cc;margin-top:4px}
+.wallet{background:#071a12;border:1px solid #315340;border-radius:12px;padding:10px 14px}
+.wallet b{color:var(--gold);font-size:18px}
+.navwrap{background:#0d2018;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:auto;display:flex;gap:7px;overflow:auto;padding:9px 12px}
+nav button{white-space:nowrap;background:#1a3429}
+nav button.active{background:var(--gold);color:#152016}
+main{max-width:1180px;margin:auto;padding:14px}
+.notice{border:1px solid #78622b;background:#332b16;color:#ffe7a0;padding:12px;border-radius:10px;margin-bottom:14px;font-size:13px;line-height:1.5}
+.screen{display:none}.screen.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:14px}
+.panel h2,.panel h3{margin:0 0 12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:12px 0}
+label{display:block;color:#c5d8ce;font-size:12px;margin:7px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #365747;border-radius:8px;background:#f5faf6;color:#14221a}
+.league-title{display:flex;justify-content:space-between;align-items:center;background:#1a382b;padding:10px 12px;border-radius:9px;margin:14px 0 7px;font-weight:800}
+.match{background:#142a20;border:1px solid #294638;border-radius:10px;padding:12px;margin:8px 0}
+.matchmeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;margin:12px 0;font-weight:800}
+.teams span:last-child{text-align:right}
+.vs{color:var(--muted);font-size:11px}
+.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.odd{background:#263f33;border:1px solid #456652;padding:9px 5px;font-size:12px}
+.odd b{display:block;color:var(--gold);font-size:15px;margin-top:4px}
+.more{margin-top:9px;background:transparent;border:1px solid #496655;padding:8px 10px}
+.extra{display:none;margin-top:10px}.extra.open{display:block}
+.pill{display:inline-block;background:#254536;color:#d8e9df;padding:5px 8px;border-radius:20px;font-size:11px}
+.listitem{padding:10px;border-bottom:1px solid var(--line)}
+.slipitem{background:#1a3328;padding:11px;border-radius:9px;margin:8px 0}
+.slipitem button{float:right;padding:5px 8px;background:#713333}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc div{background:#193329;padding:10px;border-radius:8px}
+.calc strong{display:block;color:var(--gold);font-size:18px;margin-top:5px}
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.game{background:#193329;border:1px solid #315241;border-radius:11px;padding:15px;text-align:center}
+.game .emoji{font-size:32px}.game h3{margin:8px 0}.game button{margin-top:8px;width:100%}
+.gamebox{background:#081b13;border:1px dashed #52745e;padding:15px;border-radius:10px;margin-top:12px}
+.result{font-size:26px;color:var(--gold);font-weight:900;margin:12px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.full{grid-column:1/-1}.hidden{display:none!important}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+.tiny{font-size:11px}
+.historyrow{border-bottom:1px solid var(--line);padding:10px 0;line-height:1.5}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr}.head{align-items:flex-start}.wallet{width:100%}
+.teams{font-size:14px}.markets{grid-template-columns:repeat(3,1fr)}
+main{padding:10px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}
+}
 </style>
 </head>
 <body>
-
-<header>
-<h1>SMART BET LIBERIA</h1>
-<p>Sports • Casino • Football • Virtual Betting</p>
-</header>
-
-<nav>
-<button onclick="page('home')">Home</button>
-<button onclick="page('sports')">Sports</button>
-<button onclick="page('slip')">Bet Slip <span id="slipCount">0</span></button>
-<button onclick="page('casino')">Casino</button>
-<button onclick="page('account')">My Account</button>
-</nav>
-
+<header><div class="head"><div><div class="brand">SMART BET LIBERIA</div><div class="tag">Sports • Match Markets • Casino Demo</div></div><div class="wallet"><small>VIRTUAL WALLET</small><br><b id="topBalance">1,000.00 VC</b></div></div></header>
+<div class="navwrap"><nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="sports">Sports</button><button data-page="slip">Bet Slip <span id="slipCount">0</span></button><button data-page="casino">Casino</button><button data-page="account">My Account</button>
+</nav></div>
 <main>
-<div class="warning">
-<strong>DEMO ONLY:</strong> This website uses virtual credits. Mobile money deposits, real-money betting, transfers and withdrawals are disabled.
-</div>
+<div class="notice"><b>DEMO MODE ONLY.</b> This is a front-end demonstration using virtual credits. No real-money deposits, wagers, cash prizes, withdrawals or mobile-money payments are enabled. Do not enter a real mobile-money number or password. Live scores, live odds and secure customer accounts need approved providers and a secure backend. Sample odds below are fictional demonstration values.</div>
 
-<section id="home" class="screen">
-<div class="panel">
-<h2>Welcome to SMART BET LIBERIA</h2>
-<p class="muted">Your sports and entertainment demonstration platform.</p>
-<h2 class="green" id="balanceHome">1,000.00 VC</h2>
-<p class="muted">Virtual credit balance</p>
-<button class="gold" onclick="page('sports')">Explore Sports</button>
-</div>
-<div class="panel">
-<h3>Today's Demonstration Matches</h3>
-<label>Choose date</label>
-<input type="date" id="matchDate" value="2026-12-19" onchange="renderMatches()">
-<label>Display time zone</label>
-<select id="timezone" onchange="renderMatches()">
-<option value="0">Liberia (GMT)</option>
-<option value="1">United Kingdom</option>
-<option value="2">Central Europe</option>
-<option value="-5">New York</option>
-<option value="3">East Africa</option>
-</select>
-<div id="homeMatches"></div>
-</div>
+<section id="home" class="screen active">
+<div class="grid"><div>
+<div class="panel"><h2>Welcome to SMART BET LIBERIA</h2><p class="muted">Explore football fixtures, choose demo markets and test the virtual bet slip.</p><div class="row"><button class="gold" onclick="showPage('sports')">Explore Sports</button><button onclick="showPage('casino')">Play Casino Demos</button></div></div>
+<div class="panel"><h2>Featured football fixtures</h2><p class="muted">Saturday, 19 December 2026 · Liberia time (UTC)</p><div id="featuredMatches"></div><button class="gold" onclick="showPage('sports')">See all fixtures</button></div>
+</div><aside><div class="panel"><h3>Virtual wallet</h3><div class="result" id="homeBalance">1,000.00 VC</div><p class="muted tiny">Demo credits only. They have no cash value.</p><button onclick="showPage('account')">Account details</button></div><div class="panel"><h3>Platform status</h3><div class="listitem">Sports fixtures <span class="pill">Sample schedule</span></div><div class="listitem">Live scores <span class="pill">Not connected</span></div><div class="listitem">Live bookmaker odds <span class="pill">Not connected</span></div><div class="listitem">Mobile money <span class="pill">Disabled</span></div></div></aside></div>
 </section>
 
-<section id="sports" class="screen hidden">
-<div class="panel">
-<h2>Sports and Leagues</h2>
-<label>Choose sport</label>
-<select id="sport" onchange="renderMatches()">
-<option>Football</option>
-<option>Basketball</option>
-<option>Tennis</option>
-<option>Baseball</option>
-<option>Boxing</option>
-<option>Cricket</option>
-<option>Ice Hockey</option>
-<option>Volleyball</option>
-<option>Rugby</option>
-<option>Table Tennis</option>
-<option>Badminton</option>
-<option>MMA</option>
-<option>Golf</option>
-<option>American Football</option>
-</select>
-<label>Choose league</label>
-<select id="league" onchange="renderMatches()">
-<option>All leagues</option>
-<option>Premier League</option>
-<option>La Liga</option>
-<option>Serie A</option>
-<option>Bundesliga</option>
-<option>Ligue 1</option>
-<option>Champions League</option>
-<option>Europa League</option>
-<option>Other leagues</option>
-</select>
-<div id="sportsMatches"></div>
-</div>
+<section id="sports" class="screen">
+<div class="panel"><h2>Sports and competitions</h2><p class="muted">Choose a date, sport and competition. The current demo schedule contains listed football fixtures for 19 December 2026 only.</p>
+<div class="filters"><div><label>Match date</label><input type="date" id="matchDate" value="2026-12-19" onchange="renderMatches()"></div><div><label>Sport</label><select id="sport" onchange="renderMatches()"><option>Football</option><option>Basketball</option><option>Tennis</option><option>Baseball</option><option>Boxing</option><option>Cricket</option><option>Ice Hockey</option><option>Volleyball</option><option>Rugby</option><option>Table Tennis</option><option>Badminton</option><option>MMA</option><option>Golf</option><option>American Football</option></select></div><div><label>Competition</label><select id="league" onchange="renderMatches()"><option>All competitions</option></select></div><div><label>Search teams</label><input id="searchTeam" placeholder="Search a team..." oninput="renderMatches()"></div></div>
+<div id="matchBoard"></div></div>
 </section>
 
-<section id="slip" class="screen hidden">
-<div class="panel">
-<h2>My Betting Slip</h2>
-<div class="tabs">
-<button id="singleBtn" class="active" onclick="setType('single')">Single</button>
-<button id="multipleBtn" onclick="setType('multiple')">Multiple / Accumulator</button>
-</div>
-<p class="muted" id="typeInfo">Each selection is a separate virtual bet.</p>
-<div id="selections"></div>
-<button onclick="clearSlip()">Clear Slip</button>
-<hr>
-<label>Virtual stake (VC)</label>
-<input type="number" id="stake" value="10" min="1" oninput="calculate()">
-<p>Combined odds: <strong id="totalOdds">0.00</strong></p>
-<p>Potential return: <strong class="green" id="returns">0.00 VC</strong></p>
-<p class="muted" id="profit">Potential profit: 0.00 VC</p>
-<button class="gold" onclick="placeBet()">Place Virtual Bet</button>
-</div>
-<div class="panel">
-<h3>Betting History</h3>
-<div id="history"></div>
-</div>
-</section>
+<section id="slip" class="screen"><div class="grid"><div class="panel"><h2>My virtual bet slip</h2><div class="row"><button id="singleBtn" class="gold" onclick="setBetType('single')">Singles</button><button id="multiBtn" onclick="setBetType('multiple')">Accumulator</button></div><p class="muted tiny" id="betTypeText">Each selection is treated as a separate virtual bet.</p><div id="slipItems"></div><button class="danger" onclick="clearSlip()">Clear slip</button></div><aside><div class="panel"><h3>Virtual bet calculator</h3><label>Stake per single / accumulator stake (VC)</label><input id="stake" type="number" min="1" value="10" oninput="calculate()"><div class="calc"><div>Combined odds<strong id="combinedOdds">0.00</strong></div><div>Potential return<strong id="potentialReturn">0.00 VC</strong></div></div><p class="muted tiny" id="potentialProfit">Potential profit: 0.00 VC</p><button class="gold" style="width:100%" onclick="placeVirtualBet()">Place virtual bet</button><p class="muted tiny">No real money is involved. A demo bet cannot be redeemed for cash.</p></div><div class="panel"><h3>Bet history</h3><div id="history"></div></div></aside></div></section>
 
-<section id="casino" class="screen hidden">
-<div class="panel">
-<h2>Casino Games</h2>
-<p class="muted">Demonstration game menu. Some games are previews only.</p>
-<div class="gamegrid">
-<div class="game"><div class="emoji">✈️</div><h3>Aviator</h3><button class="gold" onclick="aviator()">Play Demo</button></div>
-<div class="game"><div class="emoji">🎰</div><h3>Slots</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">🎡</div><h3>Roulette</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">🃏</div><h3>Blackjack</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">💎</div><h3>Mines</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">🎲</div><h3>Dice</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">📈</div><h3>Plinko</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">♠️</div><h3>Poker</h3><p>Coming soon</p></div>
-<div class="game"><div class="emoji">🎯</div><h3>Baccarat</h3><p>Coming soon</p></div>
-</div>
-<div id="aviatorResult" class="panel hidden"></div>
-</div>
-</section>
+<section id="casino" class="screen"><div class="panel"><h2>Casino games — virtual demo</h2><p class="muted">These are simple local mini-games for testing the interface, not real casino games.</p><div class="gamegrid">
+<div class="game"><div class="emoji">✈️</div><h3>Aviator</h3><p class="tiny">Random multiplier demo</p><button class="gold" onclick="playGame('aviator')">Play</button></div>
+<div class="game"><div class="emoji">🎰</div><h3>Slots</h3><p class="tiny">Spin three reels</p><button onclick="playGame('slots')">Play</button></div>
+<div class="game"><div class="emoji">🎡</div><h3>Roulette</h3><p class="tiny">Spin a demo wheel</p><button onclick="playGame('roulette')">Play</button></div>
+<div class="game"><div class="emoji">🎲</div><h3>Dice</h3><p class="tiny">Roll two dice</p><button onclick="playGame('dice')">Play</button></div>
+<div class="game"><div class="emoji">💎</div><h3>Mines</h3><p class="tiny">Pick a safe tile</p><button onclick="playGame('mines')">Play</button></div>
+<div class="game"><div class="emoji">📈</div><h3>Plinko</h3><p class="tiny">Drop a virtual ball</p><button onclick="playGame('plinko')">Play</button></div>
+<div class="game"><div class="emoji">🃏</div><h3>Blackjack</h3><p class="tiny">Draw a demo hand</p><button onclick="playGame('blackjack')">Play</button></div>
+<div class="game"><div class="emoji">♠️</div><h3>Poker</h3><p class="tiny">Deal five cards</p><button onclick="playGame('poker')">Play</button></div>
+<div class="game"><div class="emoji">🎯</div><h3>Baccarat</h3><p class="tiny">Deal two hands</p><button onclick="playGame('baccarat')">Play</button></div>
+</div><div class="gamebox" id="gameOutput"><p class="muted">Choose a game above to start a virtual demo.</p></div></div></section>
 
-<section id="account" class="screen hidden">
-<div class="panel">
-<h2>Customer Registration</h2>
-<div id="registerArea">
-<p class="muted">Create your demonstration account and add one mobile money number.</p>
-<label>Full name</label>
-<input id="fullName" placeholder="Enter your full name">
-<label>Username</label>
-<input id="newUser" placeholder="Choose a username">
-<label>Password</label>
-<input id="newPass" type="password" placeholder="Create a password">
-
-<h3>Mobile Money Information</h3>
-<label>Choose ONE mobile money provider</label>
-<select id="provider">
-<option value="">Select provider</option>
-<option value="Orange Money">Orange Money</option>
-<option value="Lonestar MTN Mobile Money">Lonestar MTN Mobile Money</option>
-</select>
-
-<label>Choose mobile money currency</label>
-<select id="currency">
-<option value="">Select currency</option>
-<option value="USD">US Dollars (USD)</option>
-<option value="LRD">Liberian Dollars (LRD)</option>
-</select>
-
-<label>Mobile money phone number — ONE number only</label>
-<input id="mobileNumber" type="tel" placeholder="Enter your mobile money number">
-
-<p class="muted">Each account can register only one provider and one mobile money number. You cannot add a second number to the same account.</p>
-<button class="gold" onclick="register()">Create Account</button>
-<hr>
-<h3>Already registered?</h3>
-<label>Username</label>
-<input id="loginUser" placeholder="Username">
-<label>Password</label>
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-</div>
-
-<div id="accountArea" class="hidden">
-<h3>My Account Details</h3>
-<p>Full name: <strong id="showName"></strong></p>
-<p>Username: <strong id="showUser"></strong></p>
-<p>Mobile money provider: <strong id="showProvider"></strong></p>
-<p>Mobile money number: <strong id="showNumber"></strong></p>
-<p>Currency: <strong id="showCurrency"></strong></p>
-<p>Virtual balance: <strong class="green" id="showBalance"></strong></p>
-<p class="muted">One mobile money number is registered to this demo account.</p>
-<button onclick="logout()">Logout</button>
-</div>
-</div>
-</section>
+<section id="account" class="screen"><div class="panel"><h2>My account</h2><div id="registerPanel"><p class="muted">Create a local demonstration account. Use a fake test number only. This browser-only demo is not secure account storage.</p><div class="formgrid"><div><label>Full name</label><input id="fullName" placeholder="Full name"></div><div><label>Username</label><input id="newUser" placeholder="Choose username"></div><div><label>Password</label><input id="newPass" type="password" placeholder="Demo password"></div><div><label>Mobile-money provider (choose one)</label><select id="provider"><option value="">Select provider</option><option>Orange Money</option><option>Lonestar MTN Mobile Money</option></select></div><div><label>Currency</label><select id="currency"><option value="">Select currency</option><option value="USD">US Dollars (USD)</option><option value="LRD">Liberian Dollars (LRD)</option></select></div><div><label>One demo mobile number only</label><input id="mobileNumber" placeholder="Fake test number only" inputmode="tel"></div><p class="muted tiny full">One provider and one number per demo account. Do not enter a real payment number. This information is stored only in this browser and is not connected to mobile-money services.</p><button class="gold full" onclick="register()">Create demo account</button></div><hr style="border-color:var(--line);margin:18px 0"><h3>Already have a demo account?</h3><label>Username</label><input id="loginUser" placeholder="Username"><label>Password</label><input id="loginPass" type="password" placeholder="Password"><button onclick="login()">Login</button></div>
+<div id="profilePanel" class="hidden"><div class="listitem">Name: <b id="profileName"></b></div><div class="listitem">Username: <b id="profileUser"></b></div><div class="listitem">Provider: <b id="profileProvider"></b></div><div class="listitem">Demo number: <b id="profileNumber"></b></div><div class="listitem">Currency preference: <b id="profileCurrency"></b></div><div class="listitem">Virtual balance: <b id="profileBalance"></b></div><p class="muted tiny">This is a local demo profile, not a verified customer account.</p><button class="danger" onclick="logout()">Logout</button></div></div></section>
 </main>
-
-<footer>
-SMART BET LIBERIA • Demonstration version • Virtual credits only
-</footer>
+<footer>SMART BET LIBERIA · Demonstration build · Virtual credits only · No real-money services</footer>
 
 <script>
-const matches=[
-{id:1,date:"2026-12-19",time:"12:30",sport:"Football",league:"Premier League",home:"Manchester City",away:"West Ham",odds:[1.45,4.5,6.5]},
-{id:2,date:"2026-12-19",time:"15:00",sport:"Football",league:"Premier League",home:"Liverpool",away:"Brighton",odds:[1.65,4,5]},
-{id:3,date:"2026-12-19",time:"17:30",sport:"Football",league:"La Liga",home:"Barcelona",away:"Sevilla",odds:[1.55,4.2,5.5]},
-{id:4,date:"2026-12-19",time:"20:00",sport:"Football",league:"Serie A",home:"AC Milan",away:"Roma",odds:[2.1,3.2,3.4]}
-];
+const fixtures=[
+["Premier League","12:30","Brentford","Newcastle United"],
+["Premier League","15:00","Bournemouth","Coventry City"],
+["Premier League","15:00","Leeds United","Fulham"],
+["Premier League","15:00","Manchester City","Hull City"],
+["Premier League","17:30","Liverpool","Tottenham Hotspur"],["La Liga","13:00","Sevilla","Racing Santander"],
+["La Liga","15:15","Valencia","Espanyol"],
+["La Liga","17:30","Osasuna","Villarreal"],
+["La Liga","20:00","Barcelona","Real Sociedad"],
+["Serie A","14:00","Sassuolo","Parma"],
+["Serie A","17:00","AC Milan","Como"],
+["Serie A","19:45","AS Roma","Juventus"],
+["Bundesliga","14:30","Bayer Leverkusen","Eintracht Frankfurt"],
+["Bundesliga","14:30","Augsburg","Paderborn"],
+["Bundesliga","14:30","SV Elversberg","Hamburger SV"],
+["Bundesliga","14:30","Mainz 05","FC Cologne"],
+["Bundesliga","17:30","RB Leipzig","Borussia Dortmund"],
+["Eredivisie","15:30","Excelsior","AZ Alkmaar"],
+["Eredivisie","17:45","Fortuna Sittard","Sparta Rotterdam"],
+["Eredivisie","20:00","FC Utrecht","SC Heerenveen"],
+["EFL Championship","12:30","Birmingham City","West Ham United"],
+["EFL Championship","12:30","Bristol City","Cardiff City"],
+["EFL Championship","12:30","Millwall","Charlton Athletic"],
+["EFL Championship","12:30","Swansea City","Preston North End"],
+["EFL Championship","12:30","Watford","Bolton Wanderers"],
+["EFL Championship","15:00","Burnley","Stoke City"],
+["EFL Championship","15:00","Derby County","Lincoln City"],
+["EFL Championship","15:00","Middlesbrough","Portsmouth"],
+["EFL Championship","15:00","Norwich City","Wolves"],
+["EFL Championship","15:00","Southampton","Blackburn Rovers"],
+["EFL Championship","15:00","Wrexham","QPR"],
+["Scottish Premiership","15:00","Dundee United","Kilmarnock"],
+["Scottish Premiership","15:00","Hibernian","St. Johnstone"],
+["Scottish Premiership","15:00","Motherwell","Dundee FC"],
+["Scottish Premiership","15:00","St. Mirren","Falkirk"],
+["Swiss Super League","17:00","Grasshopper","Luzern"],
+["Swiss Super League","17:00","Lausanne","St. Gallen"],
+["Swiss Super League","19:30","Basel","FC Zurich"],
+["A-League","04:00","Wellington Phoenix","Auckland FC"],
+["A-League","06:00","Brisbane Roar","Western Sydney Wanderers"],
+["A-League","08:40","Melbourne City","Melbourne Victory"]
+].map((x,i)=>({id:i+1,date:"2026-12-19",sport:"Football",league:x[0],time:x[1],home:x[2],away:x[3],odds:[1.45+(i%7)*.19,3+(i%5)*.22,2.8+(i%6)*.31]}));
 
-let balance=Number(localStorage.getItem("smartbet_balance")||1000);
-let selections=[];
-let betType="single";
-let history=JSON.parse(localStorage.getItem("smartbet_history")||"[]");
+let balance=Number(localStorage.getItem("sbl_balance")||1000);
+let slip=[],betType="single";
+let history=JSON.parse(localStorage.getItem("sbl_history")||"[]");
+const $=id=>document.getElementById(id);
 
-function page(id){
- document.querySelectorAll(".screen").forEach(x=>x.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- if(id==="sports"||id==="home")renderMatches();
- if(id==="slip"){renderSlip();renderHistory()}
- if(id==="account")showAccount();
- window.scrollTo(0,0);
+function showPage(id){
+document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+if(id==="sports")renderMatches();
+if(id==="slip"){renderSlip();renderHistory()}
+if(id==="account")showAccount();
+window.scrollTo(0,0)
 }
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function oddsFor(f){
+return `<div class="markets">
+<button class="odd" onclick="addPick(${f.id},'Home win',${f.odds[0]})">1 · Home<b>${f.odds[0].toFixed(2)}</b></button>
+<button class="odd" onclick="addPick(${f.id},'Draw',${f.odds[1]})">X · Draw<b>${f.odds[1].toFixed(2)}</b></button>
+<button class="odd" onclick="addPick(${f.id},'Away win',${f.odds[2]})">2 · Away<b>${f.odds[2].toFixed(2)}</b></button>
+</div>`
+}
+function matchCard(f){
+return `<article class="match">
+<div class="matchmeta"><span>${f.league}</span><span>${f.date} · ${f.time} UTC</span></div>
+<div class="teams"><span>${f.home}</span><span class="vs">VS</span><span>${f.away}</span></div>
+${oddsFor(f)}
+<button class="more" onclick="toggleMarkets(${f.id})">More markets ▾</button>
+<div class="extra" id="extra${f.id}">
+<div class="markets" style="margin-top:8px">
+<button class="odd" onclick="addPick(${f.id},'Double chance 1X',1.28)">Double chance 1X<b>1.28</b></button>
+<button class="odd" onclick="addPick(${f.id},'Double chance X2',1.55)">Double chance X2<b>1.55</b></button>
+<button class="odd" onclick="addPick(${f.id},'Over 2.5 goals',1.82)">Over 2.5<b>1.82</b></button>
+<button class="odd" onclick="addPick(${f.id},'Under 2.5 goals',1.96)">Under 2.5<b>1.96</b></button>
+<button class="odd" onclick="addPick(${f.id},'Both teams score — Yes',1.74)">BTTS Yes<b>1.74</b></button>
+<button class="odd" onclick="addPick(${f.id},'Both teams score — No',2.04)">BTTS No<b>2.04</b></button>
+<button class="odd" onclick="addPick(${f.id},'Correct score 1–0',7)">Correct 1–0<b>7.00</b></button>
+<button class="odd" onclick="addPick(${f.id},'Correct score 2–1',8)">Correct 2–1<b>8.00</b></button>
+<button class="odd" onclick="addPick(${f.id},'Half-time draw',2.1)">Half-time draw<b>2.10</b></button>
+</div>
+<p class="tiny muted">Additional markets and odds are fictional demo examples.</p>
+</div></article>`
+}
+function toggleMarkets(id){$("extra"+id).classList.toggle("open")}
 
 function renderMatches(){
- let date=document.getElementById("matchDate").value;
- let zone=Number(document.getElementById("timezone").value);
- let sport=document.getElementById("sport")?.value||"Football";
- let league=document.getElementById("league")?.value||"All leagues";
- let list=matches.filter(m=>m.date===date&&m.sport===sport&&(league==="All leagues"||m.league===league));
- list.sort((a,b)=>a.time.localeCompare(b.time));
- let html="";
- if(!list.length)html="<p class='muted'>No demonstration fixtures are listed for this date and sport. Live fixtures require a sports-data provider.</p>";
- list.forEach(m=>{
- let [h,min]=m.time.split(":").map(Number);
- h=(h+zone+24)%24;
- let time=String(h).padStart(2,"0")+":"+String(min).padStart(2,"0");
- html+=`<div class="match">
- <div class="matchtop"><span>${m.league}</span><span>${time}</span></div>
- <div class="teams">${m.home} vs ${m.away}</div>
- <div class="odds">
- <button onclick="add(${m.id},'${m.home} Win',${m.odds[0]})"><small>Home Win</small>${m.odds[0]}</button>
- <button onclick="add(${m.id},'Draw',${m.odds[1]})"><small>Draw</small>${m.odds[1]}</button>
- <button onclick="add(${m.id},'${m.away} Win',${m.odds[2]})"><small>Away Win</small>${m.odds[2]}</button>
- </div>
- <p><button onclick="markets(${m.id})">More Markets</button></p>
- <div id="markets${m.id}"></div>
- </div>`;
- });
- document.getElementById("homeMatches").innerHTML=html;
- document.getElementById("sportsMatches").innerHTML=html;
+let date=$("matchDate").value,sport=$("sport").value,league=$("league").value,term=$("searchTeam").value.toLowerCase();
+let list=fixtures.filter(f=>f.date===date&&sport==="Football"&&(league==="All competitions"||f.league===league)&&(`${f.home} ${f.away}`.toLowerCase().includes(term))).sort((a,b)=>a.time.localeCompare(b.time));
+let leagues=[...new Set(fixtures.filter(f=>f.date===date).map(f=>f.league))];
+$("league").innerHTML='<option>All competitions</option>'+leagues.map(x=>`<option ${x===league?"selected":""}>${x}</option>`).join("");
+if(sport!=="Football"){
+$("matchBoard").innerHTML='<div class="empty">No verified demo fixtures are loaded for this sport. A sports-data feed is required before matches can be displayed.</div>';
+return
+}
+if(!list.length){
+$("matchBoard").innerHTML='<div class="empty">No fixtures are listed for this date and filter. Choose 19 December 2026 to view the sample schedule.</div>';
+return
+}
+let groups={};
+list.forEach(f=>(groups[f.league]??=[]).push(f));
+$("matchBoard").innerHTML=Object.entries(groups).map(([name,arr])=>`<div class="league-title"><span>${name}</span><span class="pill">${arr.length} matches</span></div>${arr.map(matchCard).join("")}`).join("")
 }
 
-function markets(id){
- let m=matches.find(x=>x.id===id);
- document.getElementById("markets"+id).innerHTML=`
- <h4>Additional Markets</h4>
- <div class="odds">
- <button onclick="add(${id},'Double Chance 1X',1.25)">1X<br>1.25</button>
- <button onclick="add(${id},'Double Chance X2',1.70)">X2<br>1.70</button>
- <button onclick="add(${id},'Over 2.5 Goals',1.80)">Over 2.5<br>1.80</button>
- <button onclick="add(${id},'Under 2.5 Goals',2.00)">Under 2.5<br>2.00</button>
- <button onclick="add(${id},'Both Teams Score Yes',1.75)">BTTS Yes<br>1.75</button>
- <button onclick="add(${id},'Both Teams Score No',2.05)">BTTS No<br>2.05</button>
- <button onclick="add(${id},'Correct Score 1-0',7)">Correct 1-0<br>7.00</button>
- <button onclick="add(${id},'Correct Score 2-1',8)">Correct 2-1<br>8.00</button>
- </div>`;
+function addPick(id,market,odds){
+let f=fixtures.find(x=>x.id===id);
+if(slip.some(x=>x.id===id)){alert("One selection per match is allowed in this demo.");return}
+slip.push({id,match:f.home+" vs "+f.away,league:f.league,market,odds});
+renderSlip();$("slipCount").textContent=slip.length;
+alert("Added to virtual bet slip.")
 }
-
-function add(id,market,odds){
- let m=matches.find(x=>x.id===id);
- if(selections.some(s=>s.id===id)){
- alert("Only one selection per match is allowed in this demo.");
- return;
- }
- selections.push({id,match:m.home+" vs "+m.away,market,odds});
- renderSlip();
- document.getElementById("slipCount").textContent=selections.length;
- alert("Selection added to your virtual bet slip.");
+function setBetType(t){
+betType=t;
+$("singleBtn").classList.toggle("gold",t==="single");
+$("multiBtn").classList.toggle("gold",t==="multiple");
+$("betTypeText").textContent=t==="single"?"Each selection is treated as a separate virtual bet.":"All selections are combined into one accumulator.";
+calculate()
 }
-
-function setType(type){
- betType=type;
- document.getElementById("singleBtn").classList.toggle("active",type==="single");
- document.getElementById("multipleBtn").classList.toggle("active",type==="multiple");
- document.getElementById("typeInfo").textContent=type==="single"?"Each selection is a separate virtual bet.":"All selections are combined into one accumulator.";
- calculate();
-}
-
 function renderSlip(){
- document.getElementById("selections").innerHTML=selections.length?selections.map((s,i)=>`
- <div class="betitem">
- <button class="remove" onclick="removeSelection(${i})">Remove</button>
- <strong>${s.match}</strong><br>${s.market}<br>
- <span class="green">Odds: ${s.odds.toFixed(2)}</span>
- <div style="clear:both"></div>
- </div>`).join(""):"<p class='muted'>Your slip is empty. Select match odds first.</p>";
- document.getElementById("slipCount").textContent=selections.length;
- calculate();
+$("slipItems").innerHTML=slip.length?slip.map((s,i)=>`<div class="slipitem"><button onclick="removePick(${i})">Remove</button><b>${s.match}</b><br><small>${s.league} · ${s.market}</small><br><span style="color:var(--gold)">Demo odds ${s.odds.toFixed(2)}</span><div style="clear:both"></div></div>`).join(""):'<div class="empty">Your slip is empty. Go to Sports and select an outcome.</div>';
+$("slipCount").textContent=slip.length;
+calculate()
 }
-
-function removeSelection(i){selections.splice(i,1);renderSlip()}
-function clearSlip(){selections=[];renderSlip()}
-
+function removePick(i){slip.splice(i,1);renderSlip()}
+function clearSlip(){slip=[];renderSlip()}
 function calculate(){
- let stake=Math.max(0,Number(document.getElementById("stake").value)||0);
- let combined=selections.reduce((a,s)=>a*s.odds,1);
- let totalOdds=selections.length?(betType==="multiple"?combined:selections[0].odds):0;
- let result=betType==="multiple"?stake*combined:selections.reduce((a,s)=>a+stake*s.odds,0);
- let totalStake=betType==="multiple"?stake:stake*selections.length;
- if(!selections.length)result=0;
- document.getElementById("totalOdds").textContent=totalOdds.toFixed(2);
- document.getElementById("returns").textContent=result.toFixed(2)+" VC";
- document.getElementById("profit").textContent="Potential profit: "+Math.max(0,result-totalStake).toFixed(2)+" VC";
+let stake=Math.max(0,Number($("stake")?.value)||0);
+let mult=slip.reduce((a,s)=>a*s.odds,1);
+let ret=betType==="multiple"?stake*mult:slip.reduce((a,s)=>a+stake*s.odds,0);
+let total=betType==="multiple"?stake:stake*slip.length;
+if(!slip.length)ret=0;
+$("combinedOdds").textContent=slip.length?(betType==="multiple"?mult:slip[0].odds).toFixed(2):"0.00";
+$("potentialReturn").textContent=ret.toFixed(2)+" VC";
+$("potentialProfit").textContent="Potential profit: "+Math.max(0,ret-total).toFixed(2)+" VC"
 }
-
-function placeBet(){
- let stake=Number(document.getElementById("stake").value);
- if(!selections.length||stake<=0){alert("Add selections and enter a valid stake.");return}
- let totalStake=betType==="multiple"?stake:stake*selections.length;
- if(totalStake>balance){alert("Not enough virtual credits.");return}
- balance-=totalStake;
- let combined=selections.reduce((a,s)=>a*s.odds,1);
- history.unshift({type:betType,stake:totalStake,odds:betType==="multiple"?combined:"Singles",selections:[...selections],date:new Date().toLocaleString()});
- localStorage.setItem("smartbet_history",JSON.stringify(history));
- localStorage.setItem("smartbet_balance",balance);
- clearSlip();
- updateBalance();
- renderHistory();
- alert("Virtual bet recorded. No real money was used.");
+function placeVirtualBet(){
+let stake=Number($("stake").value),total=betType==="multiple"?stake:stake*slip.length;
+if(!slip.length||stake<=0){alert("Add selections and enter a valid stake.");return}
+if(total>balance){alert("Not enough virtual credits.");return}
+balance-=total;
+history.unshift({type:betType,stake:total,items:[...slip],date:new Date().toLocaleString()});
+localStorage.setItem("sbl_balance",balance);
+localStorage.setItem("sbl_history",JSON.stringify(history));
+clearSlip();updateBalance();renderHistory();
+alert("Virtual demo bet recorded. No real money was used.")
 }
-
 function renderHistory(){
- document.getElementById("history").innerHTML=history.length?history.map(b=>`
- <div class="betitem"><strong>${b.type.toUpperCase()}</strong> — ${b.stake.toFixed(2)} VC
- <br><span class="muted">${b.date}</span>
- <br>${b.selections.map(s=>s.match+" – "+s.market).join("<br>")}
- </div>`).join(""):"<p class='muted'>No betting history yet.</p>";
+$("history").innerHTML=history.length?history.slice(0,10).map(h=>`<div class="historyrow"><b>${h.type.toUpperCase()}</b> · ${h.stake.toFixed(2)} VC<br><small>${h.date}</small><br>${h.items.map(x=>x.match+" — "+x.market).join("<br>")}</div>`).join(""):'<p class="muted tiny">No demo bets yet.</p>'
 }
-
 function updateBalance(){
- document.getElementById("balanceHome").textContent=balance.toFixed(2)+" VC";
- let b=document.getElementById("showBalance");
- if(b)b.textContent=balance.toFixed(2)+" VC";
+$("topBalance").textContent=balance.toFixed(2)+" VC";
+$("homeBalance").textContent=balance.toFixed(2)+" VC";
+if($("profileBalance"))$("profileBalance").textContent=balance.toFixed(2)+" VC"
 }
 
 function register(){
- let name=document.getElementById("fullName").value.trim();
- let user=document.getElementById("newUser").value.trim();
- let pass=document.getElementById("newPass").value;
- let provider=document.getElementById("provider").value;
- let currency=document.getElementById("currency").value;
- let number=document.getElementById("mobileNumber").value.trim();
-
- if(!name||!user||!pass||!provider||!currency||!number){
- alert("Please complete every registration field.");
- return;
- }
- if(!/^[0-9+\-\s]{7,18}$/.test(number)){
- alert("Enter a valid mobile money phone number.");
- return;
- }
- if(localStorage.getItem("smartbet_user")){
- alert("A demo account already exists in this browser. Log in to that account.");
- return;
- }
-
- let account={name,user,pass,provider,currency,number};
- localStorage.setItem("smartbet_user",JSON.stringify(account));
- localStorage.setItem("smartbet_logged",user);
- showAccount();
- alert("Your demo account has been created with one mobile money number.");
+let name=$("fullName").value.trim(),user=$("newUser").value.trim(),pass=$("newPass").value,provider=$("provider").value,currency=$("currency").value,num=$("mobileNumber").value.trim();
+if(!name||!user||!pass||!provider||!currency||!num){alert("Complete all fields. Use a fake demo number only.");return}
+if(!/^[0-9+ -]{7,18}$/.test(num)){alert("Enter a test number with 7–18 digits.");return}
+if(localStorage.getItem("sbl_account")){alert("A demo account already exists in this browser. Log in instead.");return}
+let acc={name,user,pass,provider,currency,num};
+localStorage.setItem("sbl_account",JSON.stringify(acc));
+localStorage.setItem("sbl_logged",user);
+showAccount();
+alert("Demo account created. Your account has one provider and one number.")
 }
-
 function login(){
- let user=document.getElementById("loginUser").value.trim();
- let pass=document.getElementById("loginPass").value;
- let account=JSON.parse(localStorage.getItem("smartbet_user")||"null");
- if(account&&account.user===user&&account.pass===pass){
- localStorage.setItem("smartbet_logged",user);
- showAccount();
- }else alert("Incorrect username or password.");
+let a=JSON.parse(localStorage.getItem("sbl_account")||"null");
+if(a&&a.user===$("loginUser").value.trim()&&a.pass===$("loginPass").value){
+localStorage.setItem("sbl_logged",a.user);showAccount()
+}else alert("Incorrect demo username or password.")
 }
-
 function showAccount(){
- let account=JSON.parse(localStorage.getItem("smartbet_user")||"null");
- let logged=localStorage.getItem("smartbet_logged");
- let active=account&&logged===account.user;
- document.getElementById("registerArea").classList.toggle("hidden",!!active);
- document.getElementById("accountArea").classList.toggle("hidden",!active);
- if(active){
- document.getElementById("showName").textContent=account.name;
- document.getElementById("showUser").textContent=account.user;
- document.getElementById("showProvider").textContent=account.provider;
- document.getElementById("showNumber").textContent=account.number;
- document.getElementById("showCurrency").textContent=account.currency;
- document.getElementById("showBalance").textContent=balance.toFixed(2)+" VC";
- }
+let a=JSON.parse(localStorage.getItem("sbl_account")||"null"),on=a&&localStorage.getItem("sbl_logged")===a.user;
+$("registerPanel").classList.toggle("hidden",!!on);
+$("profilePanel").classList.toggle("hidden",!on);
+if(on){
+$("profileName").textContent=a.name;
+$("profileUser").textContent=a.user;
+$("profileProvider").textContent=a.provider;
+$("profileNumber").textContent=a.num;
+$("profileCurrency").textContent=a.currency;
+$("profileBalance").textContent=balance.toFixed(2)+" VC"
 }
-
-function logout(){
- localStorage.removeItem("smartbet_logged");
- showAccount();
 }
+function logout(){localStorage.removeItem("sbl_logged");showAccount()}
 
-function aviator(){
- let result=(1+Math.random()*4).toFixed(2);
- let box=document.getElementById("aviatorResult");
- box.classList.remove("hidden");
- box.innerHTML="<h3>Aviator Demo Result</h3><h2 class='green'>"+result+"x</h2><p class='muted'>Random demonstration result. No cash or prizes.</p>";
+function playGame(game){
+let out="",r=n=>Math.floor(Math.random()*n);
+if(game==="aviator"){
+let x=(1+Math.random()*9).toFixed(2);
+out=`<h3>Aviator demo</h3><div class="result">${x}x</div><p class="muted">Random virtual multiplier. No cash-out or prize.</p>`
+}
+if(game==="slots"){
+let icons=["🍒","🍋","🔔","⭐","7️⃣"],a=[icons[r(5)],icons[r(5)],icons[r(5)]];
+out=`<h3>Slots demo</h3><div class="result">${a.join("　")}</div><p>${a.every(x=>x===a[0])?"Three matching symbols!":"Spin complete."}</p>`
+}
+if(game==="roulette"){
+let n=r(37);out=`<h3>Roulette demo</h3><div class="result">${n} · ${n===0?"Green":n%2?"Red":"Black"}</div>`
+}
+if(game==="dice"){
+let a=1+r(6),b=1+r(6);out=`<h3>Dice demo</h3><div class="result">🎲 ${a} + ${b} = ${a+b}</div>`
+}
+if(game==="mines"){
+let safe=r(5)+1;out=`<h3>Mines demo</h3><p>Choose a tile in your imagination: the safe demo tile was</p><div class="result">Tile ${safe} 💎</div>`
+}
+if(game==="plinko"){
+let slots=[0.5,1,2,5,10];out=`<h3>Plinko demo</h3><div class="result">Ball landed in ${slots[r(slots.length)]}x slot</div>`
+}
+if(game==="blackjack"){
+let a=2+r(10),b=2+r(10);out=`<h3>Blackjack demo</h3><div class="result">${a} + ${b} = ${a+b}</div><p>${a+b===21?"21!":a+b>21?"Bust.":"Demo hand dealt."}</p>`
+}
+if(game==="poker"){
+let ranks=["A","K","Q","J","10","9","8"],suits=["♠","♥","♦","♣"];
+let cards=Array.from({length:5},()=>ranks[r(ranks.length)]+suits[r(4)]);
+out=`<h3>Poker demo hand</h3><div class="result">${cards.join("　")}</div>`
+}
+if(game==="baccarat"){
+let p=1+r(9),b=1+r(9);
+out=`<h3>Baccarat demo</h3><div class="result">Player ${p} · Banker ${b}</div><p>${p>b?"Player wins":b>p?"Banker wins":"Tie"}</p>`
+}
+$("gameOutput").innerHTML=out+'<p class="muted tiny">Virtual demo result only. No money or prizes.</p>'
 }
 
 updateBalance();
 showAccount();
 renderMatches();
+$("featuredMatches").innerHTML=fixtures.slice(0,9).map(f=>`<div class="listitem"><small>${f.league} · ${f.time} UTC</small><br><b>${f.home} vs ${f.away}</b></div>`).join("");
 renderHistory();
 </script>
 </body>
