@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART BET LIBERIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1727;color:white;font-family:Arial,sans-serif}
+header{background:#17263d;padding:20px;text-align:center;border-bottom:3px solid #f2c94c}
+.logo{font-size:27px;font-weight:bold;color:#f2c94c}
+.logo span{color:white}
+nav{padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#075b40,#14243a)}
+.hero h1{font-size:32px;color:#f2c94c}
+button{background:#f2c94c;border:0;padding:12px;border-radius:6px;font-weight:bold}
+main{max-width:850px;margin:auto;padding:15px}
+.notice{background:#40351b;padding:14px;border-radius:8px;color:#ffe6a1}
+h2{color:#f2c94c}
+.match,.panel{background:#192b43;padding:18px;margin:14px 0;border-radius:10px}
+.teams{display:flex;justify-content:space-between;gap:10px;font-weight:bold}
+.odds{display:flex;gap:8px;margin-top:18px}
+.odds button{flex:1;background:#30445e;color:white}
+footer{text-align:center;background:#17263d;padding:25px;color:#bbb}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SMART BET <span>LIBERIA</span></div>
+<p>YOUR GAME. YOUR PREDICTION.</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#matches">Football</a>
+<a href="#about">About</a>
+</nav>
+<section class="hero" id="home">
+<h1>WELCOME TO SMART BET LIBERIA</h1>
+<p>Your football prediction destination.</p>
+<a href="#matches"><button>EXPLORE MATCHES</button></a>
+</section>
+<main>
+<div class="notice">
+<strong>DEMO WEBSITE:</strong> These are sample matches and odds for demonstration only. No real-money betting, deposits or withdrawals are available.
+</div>
+<h2 id="matches">⚽ FOOTBALL MATCHES</h2>
+<div class="match">
+<div class="teams"><span>Barcelona</span><span>VS</span><span>Real Madrid</span></div>
+<div class="odds">
+<button>Home 2.00</button>
+<button>Draw 3.20</button>
+<button>Away 2.50</button>
+</div>
+</div>
+<div class="match">
+<div class="teams"><span>Liverpool</span><span>VS</span><span>Arsenal</span></div>
+<div class="odds">
+<button>Home 2.10</button>
+<button>Draw 3.10</button>
+<button>Away 2.40</button>
+</div>
+</div>
+<div class="panel">
+<h2>Virtual Wallet</h2>
+<p>Virtual credits only. Cash deposits and withdrawals are disabled.</p>
+</div>
+<div class="panel" id="about">
+<h2>About Us</h2>
+<p>Smart Bet Liberia is a football prediction platform being developed for sports fans in Liberia.</p>
+</div>
+</main>
+<footer>
+SMART BET LIBERIA © 2026<br>
+Demonstration platform only.
+</footer>
+</body>
+</html>
