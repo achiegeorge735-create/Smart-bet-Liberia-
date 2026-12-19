@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Bet Liberia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;padding:20px;text-align:center;border-bottom:3px solid #d8ae32}
+.logo{font-size:27px;font-weight:bold;color:#f5c542}
+.logo span{color:white}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#153c32,#101827)}
+.hero h1{color:#f5c542;font-size:32px}
+button{background:#e8bd39;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
+main{max-width:900px;margin:auto;padding:15px}
+.section-title{color:#f5c542;margin-top:25px}
+.match{background:#1c2b42;padding:17px;border-radius:10px;margin:12px 0}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold}
+.odds{display:flex;gap:8px;margin-top:15px}
+.odds button{flex:1;background:#263c59;color:white}
+.odds button.selected{background:#e8bd39;color:#111}
+.card{background:#1c2b42;padding:18px;border-radius:10px;margin:15px 0}
+input{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:0}
+footer{text-align:center;padding:25px;background:#17243a;margin-top:30px;color:#ccc}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SMART BET <span>LIBERIA</span></div>
+<small>YOUR GAME. YOUR PREDICTION.</small>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#football">Football</a>
+<a href="#wallet">Virtual Wallet</a>
+<a href="#about">About</a>
+</nav>
+<section class="hero" id="home">
+<h1>WELCOME TO SMART BET LIBERIA</h1>
+<p>Follow the matches. Make your predictions. Enjoy the game.</p>
+<button onclick="document.getElementById('football').scrollIntoView()">Explore Matches</button>
+</section>
+<main>
+<h2 class="section-title" id="football">⚽ FOOTBALL MATCHES</h2>
+<p>Demo matches for testing only. These are not live fixtures or real betting odds.</p>
+<div class="match">
+<div class="teams"><span>Barcelona</span><span>VS</span><span>Real Madrid</span></div>
+<div class="odds">
+<button onclick="selectBet(this,'Barcelona win')">Home 2.00</button>
+<button onclick="selectBet(this,'Draw')">Draw 3.20</button>
+<button onclick="selectBet(this,'Real Madrid win')">Away 2.50</button>
+</div>
+</div>
+<div class="match">
+<div class="teams"><span>Liverpool</span><span>VS</span><span>Arsenal</span></div>
+<div class="odds">
+<button onclick="selectBet(this,'Liverpool win')">Home 2.10</button>
+<button onclick="selectBet(this,'Draw')">Draw 3.10</button>
+<button onclick="selectBet(this,'Arsenal win')">Away 2.40</button>
+</div>
+</div>
+<div class="card">
+<h2>🎟️ DEMO BETTING SLIP</h2>
+<p id="selection">Select a demo prediction above.</p>
+<p>Stake: Virtual credits only</p>
+<input type="number" id="stake" min="1" placeholder="Enter virtual credits">
+<button onclick="placeBet()">Place Demo Prediction</button>
+<p id="message"></p>
+</div>
+<div class="card" id="wallet">
+<h2>💰 VIRTUAL WALLET</h2>
+<p>Demo balance: <strong>1,000 virtual credits</strong></p>
+<p>No deposits or cash withdrawals are available.</p>
+</div>
+<div class="card" id="about">
+<h2>About Smart Bet Liberia</h2>
+<p>A football prediction platform built for sports fans in Liberia.</p>
+</div>
+</main>
+<footer>SMART BET LIBERIA © 2026<br>Demonstration platform – no real-money betting.</footer>
+<script>
+let selected='';
+function selectBet(button,name){
+document.querySelectorAll('.odds button').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
+selected=name;
+document.getElementById('selection').textContent='Your prediction: '+name;
+}
+function placeBet(){
+const stake=Number(document.getElementById('stake').value);
+const message=document.getElementById('message');
+if(!selected){message.textContent='Please select a prediction first.';return;}
+if(!Number.isInteger(stake)||stake<1||stake>1000){message.textContent='Enter between 1 and 1,000 virtual credits.';return;}
+message.textContent='Demo prediction recorded on this page only. No real bet or payment was made.';
+}
+</script>
+</body>
+</html>
