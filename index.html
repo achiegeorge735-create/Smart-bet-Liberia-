@@ -1,102 +1,304 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Bet Liberia</title>
+<meta name="theme-color" content="#07150f">
+<title>SMART BET LIBERIA</title>
 <style>
+:root{--bg:#07150f;--panel:#10251a;--panel2:#183426;--gold:#f5c542;--green:#19a463;--white:#fff;--muted:#a9b9ae;--red:#e34d4d}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#17243a;padding:20px;text-align:center;border-bottom:3px solid #d8ae32}
-.logo{font-size:27px;font-weight:bold;color:#f5c542}
-.logo span{color:white}
-nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#153c32,#101827)}
-.hero h1{color:#f5c542;font-size:32px}
-button{background:#e8bd39;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
-main{max-width:900px;margin:auto;padding:15px}
-.section-title{color:#f5c542;margin-top:25px}
-.match{background:#1c2b42;padding:17px;border-radius:10px;margin:12px 0}
-.teams{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold}
-.odds{display:flex;gap:8px;margin-top:15px}
-.odds button{flex:1;background:#263c59;color:white}
-.odds button.selected{background:#e8bd39;color:#111}
-.card{background:#1c2b42;padding:18px;border-radius:10px;margin:15px 0}
-input{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:0}
-footer{text-align:center;padding:25px;background:#17243a;margin-top:30px;color:#ccc}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{background:#0b2016;padding:17px 15px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:10}
+.brand{font-size:24px;font-weight:900;color:var(--gold)}
+.brand span{color:white}
+header small{display:block;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#0b2016}
+nav button,.btn{border:0;border-radius:7px;padding:11px 14px;background:var(--panel2);color:white;font-weight:bold;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.gold{background:var(--gold);color:#142016}
+main{max-width:1100px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+h2{color:var(--gold);font-size:21px}
+h3{margin:8px 0}
+p{color:var(--muted);line-height:1.5}
+.card{background:var(--panel);padding:15px;border:1px solid #294638;border-radius:12px;margin:12px 0}
+.hero{background:linear-gradient(130deg,#174c31,#10251a);padding:22px;border-radius:14px}
+.hero h1{font-size:29px;margin:0;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.tile{background:var(--panel2);padding:14px;border-radius:10px;border:1px solid #345442}
+.tile strong{display:block;margin-bottom:7px}
+input,select{width:100%;padding:12px;margin:7px 0;background:#07150f;color:white;border:1px solid #42634f;border-radius:7px}
+.match{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.odds{display:flex;gap:6px}
+.odds button{background:#254b36;color:white;border:1px solid #557b61;border-radius:6px;padding:10px;cursor:pointer}
+.odds button.selected{background:var(--gold);color:#111}
+.small{font-size:12px;color:var(--muted)}
+.notice{background:#352b12;border:1px solid #8e7021;padding:12px;border-radius:8px;color:#ffe39a;margin:12px 0}
+.green{color:#55df91}
+.red{color:#ff7777}
+button:disabled{opacity:.5;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+#aviatorPlane{font-size:65px;text-align:center;margin:15px}
+#multiplier{font-size:38px;text-align:center;color:var(--gold);font-weight:bold}
+#aviatorStatus{text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">SMART BET <span>LIBERIA</span></div>
-<small>YOUR GAME. YOUR PREDICTION.</small>
+ <div class="brand">SMART <span>BET</span> LIBERIA</div>
+ <small>Sports • Casino Games • Entertainment</small>
 </header>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#football">Football</a>
-<a href="#wallet">Virtual Wallet</a>
-<a href="#about">About</a>
+ <button class="active" onclick="showPage('home',this)">Home</button>
+ <button onclick="showPage('sports',this)">Sports & Leagues</button>
+ <button onclick="showPage('live',this)">Live Centre</button>
+ <button onclick="showPage('casino',this)">Casino</button>
+ <button onclick="showPage('account',this)">Demo Account</button>
 </nav>
-<section class="hero" id="home">
-<h1>WELCOME TO SMART BET LIBERIA</h1>
-<p>Follow the matches. Make your predictions. Enjoy the game.</p>
-<button onclick="document.getElementById('football').scrollIntoView()">Explore Matches</button>
-</section>
+
 <main>
-<h2 class="section-title" id="football">⚽ FOOTBALL MATCHES</h2>
-<p>Demo matches for testing only. These are not live fixtures or real betting odds.</p>
-<div class="match">
-<div class="teams"><span>Barcelona</span><span>VS</span><span>Real Madrid</span></div>
-<div class="odds">
-<button onclick="selectBet(this,'Barcelona win')">Home 2.00</button>
-<button onclick="selectBet(this,'Draw')">Draw 3.20</button>
-<button onclick="selectBet(this,'Real Madrid win')">Away 2.50</button>
-</div>
-</div>
-<div class="match">
-<div class="teams"><span>Liverpool</span><span>VS</span><span>Arsenal</span></div>
-<div class="odds">
-<button onclick="selectBet(this,'Liverpool win')">Home 2.10</button>
-<button onclick="selectBet(this,'Draw')">Draw 3.10</button>
-<button onclick="selectBet(this,'Arsenal win')">Away 2.40</button>
-</div>
-</div>
-<div class="card">
-<h2>🎟️ DEMO BETTING SLIP</h2>
-<p id="selection">Select a demo prediction above.</p>
-<p>Stake: Virtual credits only</p>
-<input type="number" id="stake" min="1" placeholder="Enter virtual credits">
-<button onclick="placeBet()">Place Demo Prediction</button>
-<p id="message"></p>
-</div>
-<div class="card" id="wallet">
-<h2>💰 VIRTUAL WALLET</h2>
-<p>Demo balance: <strong>1,000 virtual credits</strong></p>
-<p>No deposits or cash withdrawals are available.</p>
-</div>
-<div class="card" id="about">
-<h2>About Smart Bet Liberia</h2>
-<p>A football prediction platform built for sports fans in Liberia.</p>
-</div>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>WELCOME TO SMART BET LIBERIA</h1>
+  <p>Your sports and gaming entertainment demonstration platform.</p>
+  <button class="btn gold" onclick="showPage('sports')">Explore Sports</button>
+  <button class="btn" onclick="showPage('casino')">Explore Casino</button>
+ </div>
+
+ <div class="card">
+  <h2>Your Demo Wallet</h2>
+  <h1 class="green" id="homeBalance">1,000.00 Virtual Credits</h1>
+  <p>These credits have no cash value and cannot be withdrawn.</p>
+ </div>
+
+ <div class="notice">
+  <strong>DEMO PLATFORM:</strong> This website currently uses virtual credits only. It does not accept real-money deposits or wagers.
+ </div>
+
+ <div class="card">
+  <h2>Sports Available</h2>
+  <div class="grid">
+   <div class="tile">⚽ Football</div>
+   <div class="tile">🏀 Basketball</div>
+   <div class="tile">🎾 Tennis</div>
+   <div class="tile">⚾ Baseball</div>
+   <div class="tile">🥊 Boxing</div>
+   <div class="tile">🏐 Volleyball</div>
+   <div class="tile">🏈 American Football</div>
+   <div class="tile">🏒 Hockey</div>
+   <div class="tile">🏏 Cricket</div>
+   <div class="tile">🏉 Rugby</div>
+  </div>
+ </div>
+</section>
+
+<section id="sports" class="page">
+ <h2>Sports and Worldwide Leagues</h2>
+ <p>Search competitions by sport, country or league.</p>
+ <input id="leagueSearch" placeholder="Search leagues or competitions..." oninput="filterLeagues()">
+ <select id="sportFilter" onchange="filterLeagues()">
+  <option value="all">All sports</option>
+  <option>Football</option><option>Basketball</option><option>Tennis</option>
+  <option>Baseball</option><option>Boxing</option><option>Volleyball</option>
+  <option>Rugby</option><option>Cricket</option><option>American Football</option>
+  <option>Hockey</option><option>Table Tennis</option><option>Badminton</option>
+  <option>MMA</option><option>Motorsport</option><option>Golf</option>
+ </select>
+ <div id="leagueList" class="grid"></div>
+ <div class="notice">League names are a competition directory. Fixtures, scores and odds are not live until a verified sports-data provider is connected.</div>
+</section>
+
+<section id="live" class="page">
+ <h2>Live Sports Centre</h2>
+ <div class="card">
+  <h3>Live scores and fixtures</h3>
+  <p>There is currently no live sports data connection.</p>
+  <p>When a verified sports-data provider is connected, this area can display real fixtures, match times, scores and available odds.</p>
+  <span class="small">No fictional live matches or live odds are displayed.</span>
+ </div>
+ <div class="card">
+  <h3>Betting Slip – Demonstration</h3>
+  <div id="slip">Select a sample selection when demo fixtures are added.</div>
+  <p class="small">No real bets are accepted on this website.</p>
+ </div>
+</section>
+
+<section id="casino" class="page">
+ <h2>Casino Entertainment</h2>
+ <p>Choose a game. Games are for demonstration with virtual credits only.</p>
+ <div class="grid" id="casinoGames"></div>
+ <div class="card" id="gameArea">
+  <h3>Choose a game to begin</h3>
+  <p>Aviator is currently playable as a local simulation. Other games are listed as previews.</p>
+ </div>
+</section>
+
+<section id="account" class="page">
+ <h2>Demo Account</h2>
+ <div class="card">
+  <h3>Virtual wallet balance</h3>
+  <h1 class="green" id="accountBalance">1,000.00</h1>
+  <p>Virtual credits only. No cash value.</p>
+  <button class="btn gold" onclick="resetWallet()">Reset Demo Balance</button>
+ </div>
+ <div class="card">
+  <h3>Demo profile</h3>
+  <input id="demoName" placeholder="Enter a demo username">
+  <button class="btn" onclick="saveName()">Save Username</button>
+  <p id="nameMessage"></p>
+ </div>
+ <div class="notice">
+  This is not a real-money account. Registration, deposits, withdrawals and payment processing are not enabled.
+ </div>
+</section>
+
 </main>
-<footer>SMART BET LIBERIA © 2026<br>Demonstration platform – no real-money betting.</footer>
+
+<footer>
+ SMART BET LIBERIA © 2026<br>
+ Virtual-credit demonstration only. No real-money gambling or cash withdrawals.
+</footer>
+
 <script>
-let selected='';
-function selectBet(button,name){
-document.querySelectorAll('.odds button').forEach(b=>b.classList.remove('selected'));
-button.classList.add('selected');
-selected=name;
-document.getElementById('selection').textContent='Your prediction: '+name;
+const leagues = [
+["Football","World","FIFA World Cup"],["Football","Europe","UEFA Champions League"],
+["Football","Europe","UEFA Europa League"],["Football","Europe","UEFA Conference League"],
+["Football","Africa","Africa Cup of Nations"],["Football","Africa","CAF Champions League"],
+["Football","Liberia","Liberia First Division"],["Football","Nigeria","Nigerian Premier Football League"],
+["Football","South Africa","South African Premiership"],["Football","Ghana","Ghana Premier League"],
+["Football","Egypt","Egyptian Premier League"],["Football","Morocco","Botola Pro"],
+["Football","England","English Premier League"],["Football","England","English Championship"],
+["Football","Spain","La Liga"],["Football","Spain","Segunda Division"],
+["Football","Italy","Serie A"],["Football","Italy","Serie B"],
+["Football","Germany","Bundesliga"],["Football","Germany","2. Bundesliga"],
+["Football","France","Ligue 1"],["Football","France","Ligue 2"],
+["Football","Portugal","Primeira Liga"],["Football","Netherlands","Eredivisie"],
+["Football","Belgium","Belgian Pro League"],["Football","Turkey","Turkish Super Lig"],
+["Football","Scotland","Scottish Premiership"],["Football","Greece","Super League Greece"],
+["Football","USA","Major League Soccer"],["Football","Brazil","Brasileirao"],
+["Football","Argentina","Argentine Primera Division"],["Football","Mexico","Liga MX"],
+["Football","South America","Copa Libertadores"],["Football","Saudi Arabia","Saudi Pro League"],
+["Football","Japan","J1 League"],["Football","South Korea","K League"],
+["Football","India","Indian Super League"],
+["Basketball","USA","NBA"],["Basketball","USA","WNBA"],
+["Basketball","Europe","EuroLeague"],["Basketball","World","FIBA competitions"],
+["Tennis","World","ATP Tour"],["Tennis","World","WTA Tour"],
+["Tennis","World","Australian Open"],["Tennis","France","French Open"],
+["Tennis","England","Wimbledon"],["Tennis","USA","US Open"],
+["Tennis","World","Davis Cup"],
+["Baseball","USA","Major League Baseball"],["Baseball","Japan","Nippon Professional Baseball"],
+["Baseball","World","World Baseball Classic"],
+["Boxing","World","Professional Boxing"],["Boxing","World","World Championship Boxing"],
+["Volleyball","World","FIVB Volleyball"],["Volleyball","World","Nations League"],
+["Rugby","World","Rugby World Cup"],["Rugby","Europe","Six Nations"],
+["Cricket","World","ICC Cricket World Cup"],["Cricket","World","T20 World Cup"],
+["Cricket","India","Indian Premier League"],
+["American Football","USA","NFL"],["American Football","USA","NCAA Football"],
+["Hockey","USA/Canada","NHL"],["Hockey","World","IIHF competitions"],
+["Table Tennis","World","World Table Tennis"],["Badminton","World","BWF World Tour"],
+["MMA","World","UFC"],["MMA","World","PFL"],
+["Motorsport","World","Formula 1"],["Motorsport","World","MotoGP"],
+["Golf","World","PGA Tour"],["Golf","World","The Open Championship"]
+];
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ updateBalance();
 }
-function placeBet(){
-const stake=Number(document.getElementById('stake').value);
-const message=document.getElementById('message');
-if(!selected){message.textContent='Please select a prediction first.';return;}
-if(!Number.isInteger(stake)||stake<1||stake>1000){message.textContent='Enter between 1 and 1,000 virtual credits.';return;}
-message.textContent='Demo prediction recorded on this page only. No real bet or payment was made.';
+function filterLeagues(){
+ const q=document.getElementById("leagueSearch").value.toLowerCase();
+ const sport=document.getElementById("sportFilter").value;
+ const filtered=leagues.filter(x=>(sport==="all"||x[0]===sport)&&x.join(" ").toLowerCase().includes(q));
+ document.getElementById("leagueList").innerHTML=filtered.map(x=>
+ `<div class="tile"><strong>${x[2]}</strong><span class="small">${x[0]} • ${x[1]}</span></div>`
+ ).join("")||"<p>No competitions found.</p>";
+}
+filterLeagues();
+
+let balance=Number(localStorage.getItem("smartbet_demo_balance"))||1000;
+function updateBalance(){
+ document.getElementById("homeBalance").textContent=balance.toFixed(2)+" Virtual Credits";
+ document.getElementById("accountBalance").textContent=balance.toFixed(2)+" Virtual Credits";
+}
+function saveBalance(){
+ localStorage.setItem("smartbet_demo_balance",balance);
+ updateBalance();
+}
+function resetWallet(){
+ balance=1000;saveBalance();alert("Demo balance reset to 1,000 virtual credits.");
+}
+function saveName(){
+ const name=document.getElementById("demoName").value.trim();
+ if(!name){alert("Enter a username first.");return;}
+ localStorage.setItem("smartbet_demo_name",name);
+ document.getElementById("nameMessage").textContent="Demo username saved: "+name;
+}
+updateBalance();
+
+const games=["Aviator","Slots","Roulette","Blackjack","Poker","Baccarat","Plinko","Mines","Dice","Crash","Lucky Wheel","Keno","Limbo","Hi-Lo","Video Poker","Dragon Tiger","Sic Bo","Bingo","Scratch Cards","Wheel of Fortune"];
+document.getElementById("casinoGames").innerHTML=games.map(g=>
+ `<button class="tile" onclick="openGame('${g}')"><strong>🎮 ${g}</strong><span class="small">Virtual credits</span></button>`
+).join("");
+
+function openGame(game){
+ const area=document.getElementById("gameArea");
+ if(game==="Aviator"){
+  area.innerHTML=`
+   <h3>✈ AVIATOR – DEMO SIMULATOR</h3>
+   <p>Place a virtual stake, start the round and cash out before the plane flies away.</p>
+   <div id="aviatorPlane">✈️</div>
+   <div id="multiplier">1.00x</div>
+   <div id="aviatorStatus">Ready to play</div>
+   <label>Virtual stake</label>
+   <input id="aviatorStake" type="number" min="1" max="1000" value="10">
+   <button class="btn gold" id="startFlight" onclick="startAviator()">Start Round</button>
+   <button class="btn" id="cashOut" onclick="cashOutAviator()" disabled>Cash Out</button>
+   <p class="small">This is a random local simulation, not a real casino game. Virtual credits have no cash value.</p>`;
+ }else{
+  area.innerHTML=`<h3>🎮 ${game}</h3><p>This game is listed in the casino directory. Its playable demo is not available yet.</p><p>Only the Aviator simulation is currently playable.</p><button class="btn" onclick="openGame('Aviator')">Play Aviator Demo</button>`;
+ }
+}
+
+let flightTimer=null,flightMultiplier=1,crashAt=0,flightStake=0,flightActive=false;
+function startAviator(){
+ if(flightActive)return;
+ const stake=Number(document.getElementById("aviatorStake").value);
+ if(!Number.isFinite(stake)||stake<1||stake>balance){alert("Enter a valid stake within your virtual balance.");return;}
+ flightStake=stake;balance-=stake;saveBalance();
+ crashAt=1.1+Math.random()*5.9;
+ flightMultiplier=1;flightActive=true;
+ document.getElementById("startFlight").disabled=true;
+ document.getElementById("cashOut").disabled=false;
+ document.getElementById("aviatorStatus").textContent="Plane is flying...";
+ document.getElementById("multiplier").textContent="1.00x";
+ flightTimer=setInterval(()=>{
+  flightMultiplier+=0.04+flightMultiplier*0.012;
+  document.getElementById("multiplier").textContent=flightMultiplier.toFixed(2)+"x";
+  if(flightMultiplier>=crashAt){
+   clearInterval(flightTimer);flightActive=false;
+   document.getElementById("aviatorStatus").textContent="CRASHED! Virtual stake lost.";
+   document.getElementById("cashOut").disabled=true;
+   document.getElementById("startFlight").disabled=false;
+  }
+ },150);
+}
+function cashOutAviator(){
+ if(!flightActive)return;
+ clearInterval(flightTimer);flightActive=false;
+ const winnings=flightStake*flightMultiplier;
+ balance+=winnings;saveBalance();
+ document.getElementById("aviatorStatus").textContent="Cashed out! Virtual return: "+winnings.toFixed(2)+" credits.";
+ document.getElementById("cashOut").disabled=true;
+ document.getElementById("startFlight").disabled=false;
 }
 </script>
 </body>
 </html>
+
